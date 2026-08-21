@@ -4,8 +4,8 @@
 #include <string>
 #include <unordered_map>
 #include <list>
-#include <ostream>
 #include <vector>
+#include <ostream>
 
 using namespace std;
 
@@ -80,7 +80,14 @@ public:
     vector<Exp*> value;
     MaxExp();
     ~MaxExp();
-    void toDot(std::ostream& out, int& id) const override; 
+    void toDot(std::ostream& out, int& id) const override;
 };
 
+class MinExp : public Exp {
+public:
+    vector<Exp*> args;
+    MinExp(vector<Exp*> v);
+    ~MinExp();
+    void toDot(std::ostream& out, int& id) const override;
+};
 #endif // AST_H

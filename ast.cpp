@@ -43,12 +43,16 @@ IdExp::~IdExp() {}
 // ------------------ SqrtExp ------------------
 SqrtExp::SqrtExp(Exp* v) : value(v) {}
 
-SqrtExp::~SqrtExp() {}
+SqrtExp::~SqrtExp() {
+    delete value;
+}
 
 // ------------------ AbsExp ------------------
 AbsExp::AbsExp(Exp* v) : value(v) {}
 
-AbsExp::~AbsExp() {}
+AbsExp::~AbsExp() {
+    delete value;
+}
 
 // ------------------ MaxExp ------------------
 MaxExp::MaxExp() {}
@@ -59,6 +63,14 @@ MaxExp::~MaxExp() {
     }
 }
 
+// ------------------ MinExp ------------------
+MinExp::MinExp(vector<Exp*> v) : args(v) {}
+
+MinExp::~MinExp() {
+    for (Exp* e : args) {
+        delete e;
+    }
+}
 
 void BinaryExp::toDot(ostream& out, int& id) const {
     int myId = id++;
@@ -115,6 +127,19 @@ void AbsExp::toDot(ostream& out, int& id) const {
         int childId = id;
         value->toDot(out, id);
         out << "  node" << myId << " -> node" << childId << ";\n";
+    }
+}
+
+void MinExp::toDot(ostream& out, int& id) const {
+    int myId = id++;
+    out << "  node" << myId << " [label=\"min\"];\n";
+
+    for (const auto& exp : args) {
+        if (exp) {
+            int childId = id;
+            exp->toDot(out, id);
+            out << "  node" << myId << " -> node" << childId << ";\n";
+        }
     }
 }
 

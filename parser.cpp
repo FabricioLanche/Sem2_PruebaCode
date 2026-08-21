@@ -151,6 +151,17 @@ Exp* Parser::parseF() {
         match(Token::RPAREN);
         return new AbsExp(e);
     }
+    else if (match(Token::MIN))
+    {
+        match(Token::LPAREN);
+        vector<Exp*> args;
+        args.push_back(parseCE());
+        while (match(Token::COMMA)) {
+            args.push_back(parseCE());
+        }
+        match(Token::RPAREN);
+        return new MinExp(args);
+    }
     else if (match(Token::ID))
     {   
         return new IdExp(previous->text);
