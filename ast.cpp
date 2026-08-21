@@ -30,7 +30,7 @@ BinaryExp::~BinaryExp() {
 
 
 // ------------------ NumberExp ------------------
-NumberExp::NumberExp(int v) : value(v) {}
+NumberExp::NumberExp(float v) : value(v) {}
 
 NumberExp::~NumberExp() {}
 
@@ -44,6 +44,12 @@ IdExp::~IdExp() {}
 SqrtExp::SqrtExp(Exp* v) : value(v) {}
 
 SqrtExp::~SqrtExp() {}
+
+// ------------------ AbsExp ------------------
+AbsExp::AbsExp(Exp* v) : value(v) {}
+
+AbsExp::~AbsExp() {}
+
 
 void BinaryExp::toDot(ostream& out, int& id) const {
     int myId = id++;
@@ -71,6 +77,17 @@ void NumberExp::toDot(ostream& out, int& id) const {
 void SqrtExp::toDot(ostream& out, int& id) const {
     int myId = id++;
     out << "  node" << myId << " [label=\"sqrt\"];\n";
+
+    if (value) {
+        int childId = id;
+        value->toDot(out, id);
+        out << "  node" << myId << " -> node" << childId << ";\n";
+    }
+}
+
+void AbsExp::toDot(ostream& out, int& id) const {
+    int myId = id++;
+    out << "  node" << myId << " [label=\"abs\"];\n";
 
     if (value) {
         int childId = id;

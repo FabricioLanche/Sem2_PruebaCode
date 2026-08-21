@@ -17,7 +17,11 @@ public:
         POW,     // **
         LPAREN,  // (
         RPAREN,  // )
+        COMMA,   // ,
         SQRT,    // sqrt
+        MIN,     // min
+        MAX,     // max
+        ABS,     // abs
         NUM,     // Número
         ERR,     // Error
         ID,      // ID

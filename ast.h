@@ -35,14 +35,13 @@ public:
     BinaryExp(Exp* l, Exp* r, BinaryOp op);
     ~BinaryExp();
     void toDot(std::ostream& out, int& id) const override; 
-
 };
 
 // Expresión numérica
 class NumberExp : public Exp {
 public:
-    int value;
-    NumberExp(int v);
+    float value;
+    NumberExp(float v);
     ~NumberExp();
     void toDot(std::ostream& out, int& id) const override; 
 };
@@ -63,7 +62,15 @@ public:
     SqrtExp(Exp* v);
     ~SqrtExp();
     void toDot(std::ostream& out, int& id) const override; 
-}
-;
+};
+
+// Valor Absoluto
+class AbsExp : public Exp {
+public:
+    Exp* value;
+    AbsExp(Exp* v);
+    ~AbsExp();
+    void toDot(std::ostream& out, int& id) const override; 
+};
 
 #endif // AST_H

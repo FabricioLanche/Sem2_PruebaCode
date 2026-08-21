@@ -118,7 +118,7 @@ Exp* Parser::parseT() {
 Exp* Parser::parseF() {
     Exp* e; 
     if (match(Token::NUM)) {
-        return new NumberExp(stoi(previous->text));
+        return new NumberExp(stof(previous->text));
     } 
     else if (match(Token::LPAREN))
     {
@@ -132,6 +132,13 @@ Exp* Parser::parseF() {
         e = parseCE();
         match(Token::RPAREN);
         return new SqrtExp(e);
+    }
+    else if (match(Token::ABS))
+    {   
+        match(Token::LPAREN);
+        e = parseCE();
+        match(Token::RPAREN);
+        return new AbsExp(e);
     }
     else if (match(Token::ID))
     {   

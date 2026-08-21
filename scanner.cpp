@@ -43,21 +43,29 @@ Token* Scanner::nextToken() {
     // Números
     if (isdigit(c)) {
         current++;
-        while (current < input.length() && isdigit(input[current]))
+        while ((current < input.length() && isdigit(input[current]))) current++;
+        if (input[current] == '.') {
             current++;
+            while ((current < input.length() && isdigit(input[current]))) current++;
+        }
+        
         token = new Token(Token::NUM, input, first, current - first);
     }
+
     // ID
     else if (isalpha(c)) {
         current++;
-        while (current < input.length() && isalnum(input[current]))
-            current++;
+        while (current < input.length() && isalnum(input[current])) current++;
         string lexema = input.substr(first, current - first);
         if (lexema=="sqrt") return new Token(Token::SQRT, input, first, current - first);
+        if (lexema=="abs") return new Token(Token::ABS, input, first, current - first);
+        if (lexema=="min") return new Token(Token::MIN, input, first, current - first);
+        if (lexema=="max") return new Token(Token::MAX, input, first, current - first);
         else return new Token(Token::ID, input, first, current - first);
     }
+
     // Operadores
-    else if (strchr("+/-*();=", c)) {
+    else if (strchr("+/-*();=,", c)) {
         switch (c) {
             case '+': token = new Token(Token::PLUS,  c); break;
             case '-': token = new Token(Token::MINUS, c); break;
@@ -74,6 +82,7 @@ Token* Scanner::nextToken() {
             case '/': token = new Token(Token::DIV,   c); break;
             case '(': token = new Token(Token::LPAREN,c); break;
             case ')': token = new Token(Token::RPAREN,c); break;
+            case ',': token = new Token(Token::COMMA, c); break;
         }
         current++;
     }
