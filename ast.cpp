@@ -50,6 +50,15 @@ AbsExp::AbsExp(Exp* v) : value(v) {}
 
 AbsExp::~AbsExp() {}
 
+// ------------------ MaxExp ------------------
+MaxExp::MaxExp() {}
+
+MaxExp::~MaxExp() {
+    for (Exp* exp : value) {
+        delete exp;
+    }
+}
+
 
 void BinaryExp::toDot(ostream& out, int& id) const {
     int myId = id++;
@@ -82,6 +91,19 @@ void SqrtExp::toDot(ostream& out, int& id) const {
         int childId = id;
         value->toDot(out, id);
         out << "  node" << myId << " -> node" << childId << ";\n";
+    }
+}
+
+void MaxExp::toDot(ostream& out, int& id) const {
+    int myId = id++;
+    out << "  node" << myId << " [label=\"max\"];\n";
+
+    for (Exp* exp : value) {
+        if (exp) {
+            int childId = id;
+            exp->toDot(out, id);
+            out << "  node" << myId << " -> node" << childId << ";\n";
+        }
     }
 }
 

@@ -5,6 +5,7 @@
 #include <unordered_map>
 #include <list>
 #include <ostream>
+#include <vector>
 
 using namespace std;
 
@@ -70,6 +71,15 @@ public:
     Exp* value;
     AbsExp(Exp* v);
     ~AbsExp();
+    void toDot(std::ostream& out, int& id) const override; 
+};
+
+// Máximo
+class MaxExp : public Exp {
+public:
+    vector<Exp*> value;
+    MaxExp();
+    ~MaxExp();
     void toDot(std::ostream& out, int& id) const override; 
 };
 

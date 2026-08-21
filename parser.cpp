@@ -133,6 +133,17 @@ Exp* Parser::parseF() {
         match(Token::RPAREN);
         return new SqrtExp(e);
     }
+    else if (match(Token::MAX))
+    {   
+        match(Token::LPAREN);
+        MaxExp* max = new MaxExp();
+        max->value.push_back(parseCE());
+        while (match(Token::COMMA)) {
+            max->value.push_back(parseCE());
+        }
+        match(Token::RPAREN);
+        return max;
+    }
     else if (match(Token::ABS))
     {   
         match(Token::LPAREN);
